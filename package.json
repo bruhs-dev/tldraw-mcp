@@ -1,0 +1,59 @@
+{
+  "name": "tldraw-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server that renders tldraw shape JSON to PNG/SVG images",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bryant Le <bryantle2021@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bryantleft/tldraw-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tldraw",
+    "diagram",
+    "architecture",
+    "claude"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "tldraw-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check src",
+    "format": "biome format --write src",
+    "start": "node dist/index.js",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@kitschpatrol/tldraw-cli": "^5.0.15",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "tldraw": "4.5.9",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.7.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.4"
+  },
+  "packageManager": "pnpm@9.12.0"
+}
