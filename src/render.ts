@@ -153,6 +153,7 @@ function toShapeRecord(
 					w: shape.w,
 					h: shape.h,
 					name: shape.props.name,
+					color: "grey",
 				},
 			};
 		case "text":

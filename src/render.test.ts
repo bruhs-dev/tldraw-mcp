@@ -50,6 +50,37 @@ describe("createDiagram", () => {
 		expect(result.path.endsWith(".png")).toBe(true);
 	}, 60_000);
 
+	it("renders frames containing children", async () => {
+		const input = createDiagramInputSchema.parse({
+			format: "png",
+			shapes: [
+				{
+					type: "frame",
+					id: "shape:f1",
+					x: 0,
+					y: 0,
+					w: 400,
+					h: 200,
+					props: { name: "API" },
+				},
+				{
+					type: "geo",
+					id: "shape:f1c",
+					x: 30,
+					y: 60,
+					w: 150,
+					h: 60,
+					parentId: "shape:f1",
+					props: { geo: "rectangle", text: "child", color: "blue", fill: "solid" },
+				},
+			],
+		});
+
+		const result = await createDiagram(input);
+		expect(existsSync(result.path)).toBe(true);
+		expect(statSync(result.path).size).toBeGreaterThan(0);
+	}, 60_000);
+
 	it("renders to SVG when requested", async () => {
 		const input = createDiagramInputSchema.parse({
 			format: "svg",
