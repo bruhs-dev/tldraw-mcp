@@ -2,7 +2,7 @@
 
 Model Context Protocol server that renders [tldraw](https://tldraw.com) shapes to PNG/SVG images. Designed for AI agents (Claude, Cursor, etc.) that need to produce architecture diagrams, flowcharts, or any visual that can be expressed as boxes + arrows.
 
-Built as the rendering backend for the [`bruhs`](https://github.com/bryantleft/bruhs) plugin's `/bruhs:doodle` command.
+Built as the rendering backend for the [`bruhs`](https://github.com/bruhs-dev/bruhs) plugin's `/bruhs:doodle` command.
 
 ## Install
 
